@@ -1,0 +1,160 @@
+/* ---------- BODY ---------- */
+
+body {
+  margin: 0;
+  background: #6ec6ff; /* Blue background */
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  flex-direction: column;
+}
+
+/* ---------- CONFETTI ---------- */
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 14px;
+  top: -20px;
+  animation: fall linear infinite;
+  border-radius: 3px;
+}
+
+/* Colorful confetti */
+.confetti:nth-child(1){ left:5%;  animation-duration:4s; background:#ff3b3b;}
+.confetti:nth-child(2){ left:15%; animation-duration:5s; background:#ffcc00;}
+.confetti:nth-child(3){ left:25%; animation-duration:3.5s; background:#00e676;}
+.confetti:nth-child(4){ left:35%; animation-duration:6s; background:#ff4081;}
+.confetti:nth-child(5){ left:45%; animation-duration:4.5s; background:#651fff;}
+.confetti:nth-child(6){ left:55%; animation-duration:5.5s; background:#00bcd4;}
+.confetti:nth-child(7){ left:65%; animation-duration:4s; background:#ff9100;}
+.confetti:nth-child(8){ left:75%; animation-duration:6s; background:#c6ff00;}
+.confetti:nth-child(9){ left:85%; animation-duration:3.5s; background:#ff1744;}
+.confetti:nth-child(10){ left:95%; animation-duration:5s; background:#d500f9;}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) rotate(0deg);
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+  }
+}
+
+/* ---------- CAKE ---------- */
+
+.cake {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Cake Layers (No gap now) */
+.layer {
+  width: 220px;
+  height: 45px;
+  background: #7a4b2e;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(-200px);
+  animation: drop 0.8s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+}
+
+/* Remove spacing */
+.layer + .layer {
+  margin-top: -10px;
+}
+
+.layer:nth-child(1) { animation-delay: 0.5s; }
+.layer:nth-child(2) { animation-delay: 1.1s; }
+.layer:nth-child(3) { animation-delay: 1.7s; }
+
+/* Smooth drop with bounce */
+@keyframes drop {
+  0% {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* ---------- ICING ---------- */
+
+.icing {
+  width: 240px;
+  height: 35px;
+  background: #fff;
+  border-radius: 20px;
+  position: relative;
+  top: -15px;
+  opacity: 0;
+  transform: translateY(-200px);
+  animation: drop 0.8s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+  animation-delay: 2.3s;
+}
+
+/* ---------- CANDLE ---------- */
+
+.candle {
+  width: 12px;
+  height: 45px;
+  background: white;
+  position: relative;
+  top: -30px;
+  opacity: 0;
+  animation: appear 0.5s ease forwards;
+  animation-delay: 3.2s;
+}
+
+.flame {
+  width: 14px;
+  height: 20px;
+  background: gold;
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  left: -1px;
+  animation: flicker 0.4s infinite alternate ease-in-out;
+  box-shadow: 0 0 15px gold;
+}
+
+@keyframes flicker {
+  from { transform: scale(1); opacity: 0.8; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes appear {
+  to { opacity: 1; }
+}
+
+/* ---------- TYPEWRITER TEXT ---------- */
+
+.text {
+  margin-top: 60px;
+  font-size: 42px;
+  color: #b0004d;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #b0004d;
+  width: 0;
+  animation: typing 3s steps(21) forwards, blink 0.7s infinite;
+  animation-delay: 4s;
+}
+
+@keyframes typing {
+  to { width: 21ch; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
